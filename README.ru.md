@@ -26,11 +26,16 @@ https://github.com/user-attachments/assets/e2f796e4-2617-4ba7-97e9-ef8ba56e2ed3
 ## Быстрый старт
 
 Нужны Node.js 22 или новее и хотя бы один агентский CLI: Claude Code, Codex, Antigravity
-или OpenCode. Чтобы агенты работали в панели рядом с деревом, поставь ещё
-[tmux](https://github.com/tmux/tmux/wiki/Installing) — по ссылке есть команды для любой
-системы. Без tmux сессии открываются прямо в этом терминале.
+или OpenCode.
+
+**Поставь ещё [tmux](https://github.com/tmux/tmux/wiki/Installing) — не пропускай этот
+шаг.** С ним агент работает в панели прямо рядом с деревом, и дерево всё время перед
+глазами, пока агенты работают. Без tmux Treeyard тоже работает, но сессия открывается на
+весь экран в этом терминале, а дерево возвращается, только когда из неё выйдешь. По ссылке —
+команды установки для любой системы.
 
 ```sh
+brew install tmux                          # macOS; Linux: sudo apt install tmux
 npm install -g @antondanv/treeyard
 cd my-project && treeyard                  # дерева ещё нет — откроется мастер посадки
 ```

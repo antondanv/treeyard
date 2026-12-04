@@ -26,11 +26,16 @@ https://github.com/user-attachments/assets/e2f796e4-2617-4ba7-97e9-ef8ba56e2ed3
 ## Quick start
 
 You need Node.js 22+ and at least one agent CLI: Claude Code, Codex, Antigravity or
-OpenCode. To have agents work in a pane next to the tree, also install
-[tmux](https://github.com/tmux/tmux/wiki/Installing) (the link has the commands for every
-system); without it, sessions open in this terminal.
+OpenCode.
+
+**Install [tmux](https://github.com/tmux/tmux/wiki/Installing) too — don't skip it.** With
+tmux an agent works in a pane right next to the tree, and the tree stays in sight while the
+agents work. Treeyard runs without it as well, but then a session opens full screen in this
+terminal, and the tree comes back only when you leave the session. The link has the commands
+for every system.
 
 ```sh
+brew install tmux                          # macOS; Linux: sudo apt install tmux
 npm install -g @antondanv/treeyard
 cd my-project && treeyard                  # no tree yet: the planting wizard
 ```
