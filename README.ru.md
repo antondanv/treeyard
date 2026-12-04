@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/e2f796e4-2617-4ba7-97e9-ef8ba56e2ed3
 команды установки для любой системы.
 
 ```sh
-brew install tmux                          # macOS; Linux: sudo apt install tmux
+sudo apt install tmux                      # macOS: brew install tmux
 npm install -g @antondanv/treeyard
 cd my-project && treeyard                  # дерева ещё нет — откроется мастер посадки
 ```

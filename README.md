@@ -35,7 +35,7 @@ terminal, and the tree comes back only when you leave the session. The link has 
 for every system.
 
 ```sh
-brew install tmux                          # macOS; Linux: sudo apt install tmux
+sudo apt install tmux                      # macOS: brew install tmux
 npm install -g @antondanv/treeyard
 cd my-project && treeyard                  # no tree yet: the planting wizard
 ```
