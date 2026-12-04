@@ -1,7 +1,7 @@
 # Settings
 
-<kbd>,</kbd> opens the settings — the key is always in the top right corner. The same settings
-are changed from the shell with `treeyard config`:
+The settings open with <kbd>,</kbd> — the key is always in the top right corner. The same
+settings are changed from the shell with `treeyard config`:
 
 ```sh
 treeyard config                 # everything that is set
