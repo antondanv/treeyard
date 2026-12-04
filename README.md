@@ -2,11 +2,12 @@
 
 <img src="docs/logo.png" width="420" alt="treeyard">
 
-**Treeyard is a system for Agent-Driven Development (ADD): agents write the code, and you
-plan, hand out the tasks and accept the work.**
+**Plan a project as a tree of tasks and hand each task to an AI coding agent — Claude Code,
+Codex, Antigravity or OpenCode — from one terminal.**
 
-Planning, building and managing a project in one terminal — on top of Claude Code, Codex,
-Antigravity and OpenCode.
+Every agent gets the context of its own task only and shows proof when it is done; the tree
+shows who is working and who is waiting for you. This is Agent-Driven Development (ADD):
+agents write the code, and you plan, hand out the tasks and accept the work.
 
 A goal graph with dependencies · several agents at once · mail between agents · a git
 worktree per node
@@ -53,6 +54,7 @@ treeyard import                            # the agent quietly reads the project
 **Contents**
 
 - [What it is and why you'd want it](#what-it-is-and-why-youd-want-it)
+- [Treeyard or a PLAN.md](#treeyard-or-a-planmd)
 - [What it looks like](#what-it-looks-like)
 - [How you work with it](#how-you-work-with-it)
 - [Several agents at once](#several-agents-at-once)
@@ -80,24 +82,6 @@ where things are stuck.
 
 <img src="docs/screenshot.png" width="860" alt="treeyard in a terminal: a coffee shop's goal tree — the goal at the top, two milestones with their tasks, a node waiting for the bank, two ideas; one task is selected, and the bar at the bottom says what “done” means for it">
 
-### “I already have AGENTS.md and CLAUDE.md”
-
-Keep them: they hold the rules — the stack, the commands, the style. But the rules are
-the same for every task, and they say nothing about where the project stands. So a
-`PLAN.md` or a `ROADMAP.md` appears next to them, and the trouble starts:
-
-- it grows to thousands of lines, and the agent reads all of it in every session: tokens
-  spent, instructions blurred;
-- the agent ticks its own boxes, and “done” there doesn't mean “works”;
-- two agents edit the same file and know nothing about each other;
-- your own steps, and everything that waits for a server or a payment provider, get lost
-  among the items.
-
-Treeyard leaves only the rules in `AGENTS.md` and moves the plan and the state of the
-project into the tree. Each task is a file of its own, with a status and a journal, and
-an agent gets the context of its one task, not the whole plan. And it is still Markdown
-in your repository: it lives in `.tree/` and is committed along with the code.
-
 ### You have an idea and don't know where to start
 
 Open an empty folder and run `treeyard`. Say it the way it comes: plain text, in any
@@ -116,17 +100,23 @@ wall — with the reason and with what has to happen before you can move on. At 
 an agent can review the whole tree and show what has stalled, what has grown too big and
 what it is time to pick up.
 
-### From there, you see your project
+## Treeyard or a PLAN.md
 
-Pick a task and open Claude Code or Codex on it, right next to the tree. The agent starts
-with the context of this very task: why it exists, what is next to it, what the project's
-rules are. It doesn't need to read the whole plan. It doesn't close its own work either:
-it shows proof, and you accept. With several agents running, the tree shows who is
-working and who is waiting for your answer. Back after a week? Every task keeps its own
-journal, and one list shows everything you can do right now.
+Keep `AGENTS.md` and `CLAUDE.md`: they hold the rules — the stack, the commands, the style.
+But the rules are the same for every task and say nothing about where the project stands,
+so a `PLAN.md` or a `ROADMAP.md` usually appears next to them. Here is how the two compare.
 
-That is Agent-Driven Development: you plan, the agents build, and you manage the project
-and accept the work.
+| | A `PLAN.md` next to `AGENTS.md` | Treeyard |
+| --- | --- | --- |
+| What an agent reads at the start | The whole file, in every session, and it grows to thousands of lines | Its own task: the path from the goal, the “done when”, the neighbours — about 3k tokens |
+| Who says “done” | Whoever edits the file, usually the agent itself | The agent moves the task to review with proof — a command and its output, a screenshot, the commits — and you close it |
+| Several agents at once | They edit the same file and know nothing about each other | The tree shows who is on what, sessions write to each other, a node can get its own git worktree |
+| Your own steps and waits | A server or a payment provider gets lost among the items | Your steps are nodes of their own; a waiting node keeps its reason and when to come back |
+| History and decisions | Appended to the plan, or lost | A journal in every task; decisions with their reasons in one place |
+| Where it lives | A Markdown file in the repository | Markdown files in `.tree/`, committed along with the code |
+
+A team tracker such as Linear or GitHub Projects is made for people working together.
+Treeyard is made for one person with agents, and it can sync with a GitHub Project board.
 
 ## What it looks like
 
@@ -165,6 +155,8 @@ Scroll sideways.
 6. A new idea on the way — `a`, as an idea. Once a week, look through **Waiting** (`3`):
    has the condition come?
 
+Back after a week? Every task keeps its journal, and **Now** shows where to pick up.
+
 ## Several agents at once
 
 When there is a lot to do, one session can become the coordinator. Tell it “do the
@@ -172,68 +164,37 @@ subscription branch”, and it hands the nodes to other sessions, watches them, 
 questions and accepts the work. You see all of it in the tree: who is working, who is
 waiting for you, who is done.
 
-### The coordinator
+- **The coordinator.** The `treeyard-coordinate` skill teaches an agent this job: it picks
+  nodes that touch different files, opens their sessions in panes or in the background,
+  accepts each one by its diff and its checks and merges the branches. `treeyard queue` runs
+  a branch's nodes in turn and starts a node only once the nodes it `needs` are in review.
+- **Messages between sessions.** `treeyard send <node> "…"` writes to the node's open
+  session, and every message stays in both nodes' journals. Answering an agent's question or
+  permission request is yours alone: another agent's message doesn't pass for your word.
+- **A git worktree per node.** `treeyard open <id> --worktree` gives a session its own folder
+  on the branch `treeyard/<id>`, and the tree stays one for everyone.
+- **Agents know the tree on their own.** The skills are installed into Claude Code, Codex
+  and Antigravity; `treeyard status` shows the whole setup with a fix for every problem.
 
-- The `treeyard-coordinate` skill teaches an agent this job. It picks nodes that touch
-  different files, opens them in panes or in the background
-  (`treeyard open a b c --pane --task "…"`), waits (`treeyard wait`), accepts the work by its
-  diff and its checks, merges the branches and moves the nodes to review.
-- `treeyard queue` starts a branch's nodes in turn, no more than a set number at once. A node
-  with `needs` starts only once the nodes it depends on are in review or done. When the
-  subscription window is nearly used up, the queue waits for it to reset.
-- When two active nodes change the same file, `wait` and `queue` notice and tell both
-  sessions.
+Commands and details — [Agents and the tree](docs/reference.md#agents-and-the-tree).
 
-### Messages between sessions
+### How it went on Treeyard's own release
 
-- `treeyard send <node> "…"` writes to the node's session that is already open instead of
-  starting a new one. A free session gets the message at once, a sleeping one wakes up, a
-  busy one gets it after its turn. With a hook installed (`treeyard hook claude install`;
-  Codex, Antigravity and OpenCode have one too) it arrives even mid-turn, between two tool
-  calls.
-- `--wait` waits for the answer. Answering an agent's question or permission request
-  (`--answer`, `--approve`, `--reject`) is yours alone: another agent's message doesn't pass
-  for your word.
-- Every message stays a line in both nodes' journals, and the node's card shows whether it
-  arrived or still waits. If two agents start bouncing messages with no work in between,
-  treeyard holds back the next one after six in a row.
-
-### A git worktree per node
-
-`treeyard open <id> --worktree` (or the same box in the launch form) opens a session of any
-CLI in a git worktree of its own, on the branch `treeyard/<id>`. Agents don't get in each
-other's way in one folder, the branch's commits count as the node's commits, and there is
-still one tree for everyone. `treeyard worktree rm --done` removes the merged worktrees of
-closed nodes. Branches that touch different nodes merge without conflicts in the tree's
-overview: `.tree/README.md` has a merge driver of its own.
-
-### Agents know about the tree on their own
-
-- The `treeyard`, `treeyard-init` and `treeyard-coordinate` skills are installed into Claude
-  Code, Codex and Antigravity and updated along with treeyard. Even a plain `claude` started
-  in the project's folder knows how to keep the tree.
-- `treeyard status` shows the whole setup on one screen: the tree, the skills, the hooks, live
-  sessions. Each problem comes with the command that fixes it.
-- The commit hook (`treeyard hook install`) attaches a session's commits to its node by
-  itself.
+On the night of 25–26 November 2026, before release 0.2.0, a coordinator session took the
+release branch. It handed eleven nodes to other sessions, no more than two at a time — the
+code to Sonnet, the documents to Opus — accepted each one by its diff and the tests, and
+merged it into main. By the end, eleven nodes waited in review, all 1,135 tests passed on
+main, and what was left for me were my own steps: close the nodes, bump the version,
+publish.
 
 ## What agents are allowed to do
 
-- **Claude Code**, **OpenCode** — what their own settings allow; treeyard adds nothing. A
-  “plan” start opens Claude Code in plan mode and OpenCode with its plan agent:
-  no edits until you agree.
-- **Codex**'s default sandbox keeps the tmux socket and the project's `.git` shut, so
-  `treeyard send` and `git commit` fail in its session. Before its first launch treeyard asks
-  you once: the **sandbox + treeyard and git** (workspace-write with the network and `.git`
-  open, the rest from config.toml) or **as in config.toml**. Change it later in `,`;
-  `treeyard status` names the config.toml lines if the sandbox stays shut.
-- **Antigravity** asks before every command, so before its first launch treeyard asks you
-  once: **full access** (commands, files and the network with no confirmations,
-  `--dangerously-skip-permissions`) or its **ordinary mode**. Change it later in `,`.
-- **Break into steps** and **write a “done when”** — read-only, whichever agent does them.
-
-Before each launch the confirmation shows what access the agent gets. Details —
-[What agents may do](docs/reference.md#what-agents-may-do).
+Treeyard gives Claude Code and OpenCode no access of its own: they do what their settings
+allow, and a “plan” start makes no edits until you agree. Codex's default sandbox shuts out
+`treeyard send` and `git commit`, and Antigravity asks before every command, so before the
+first launch of each one treeyard asks you once what access to give; you can change it
+later in `,`. The confirmation before every launch shows what access the agent gets.
+Details — [What agents may do](docs/reference.md#what-agents-may-do).
 
 ## The vibe-coding practices built in
 
@@ -280,23 +241,29 @@ its task and shows where the project stands.
 
 ## In numbers
 
-- **~95% fewer tokens to get an agent going.** A session opened from a node starts with
-  about 3k tokens of context: 2.6k–4.0k, median 3.0k over seven nodes of this repository's
-  tree. Handing the agent the whole plan instead — every node with its description and
-  journal — is 65k tokens on the same tree of 105 nodes, 84k with `docs/` and the README:
-  the node's context is 95–96% smaller. Even the one-page overview (`treeyard show`, 5.5k)
-  is almost twice as big.
-- **The saving grows with the tree.** On a fresh tree of 12 nodes the whole plan (1.0k) is
-  smaller than a node's context (1.7k), so there is nothing to save yet. And most of a
-  session's tokens go into the code itself, not into its start.
-- **Built with itself.** Treeyard has been run by its own tree since the first commit: in
-  five days, 108 commits, 41 nodes done and 18 more in review, 35 agent sessions opened
-  from nodes (2026-10-02 → 2026-10-06).
+<img src="docs/numbers.png" width="860" alt="Two measurements on Treeyard's own tree. 95% fewer tokens to get an agent going: a node's context is 3.0k tokens, the overview 5.5k, the whole plan 65k, with docs and README 84k. 96% accepted on the first review: of 171 nodes closed after review, 164 were accepted the first time and 7 went back for rework first">
+
+- **About 95% fewer tokens to get an agent going.** A session opened from a node starts with
+  2.6k–4.0k tokens of context, median 3.0k over seven nodes of this repository's tree of 105
+  nodes. The whole plan — every node with its description and journal — is 65k on the same
+  tree, so the node's context is 95–96% smaller. This is the start of a session, not all of
+  it: most of a session's tokens go into the code itself. And the saving grows with the
+  tree: on a fresh tree of 12 nodes the whole plan (1.0k) is still smaller than a node's
+  context (1.7k).
+- **96% accepted on the first review.** Of the 171 nodes closed after review, 164 were
+  accepted the first time, and 7 went back for rework first. Fixes asked for inside a
+  session, before review, are not counted.
+- **Built with itself.** Treeyard has been run by its own tree since its first commit on
+  2 October 2026. By 4 December: more than 420 commits, 279 nodes, 192 of them done, and
+  153 agent sessions opened from nodes — Claude Code 103, Antigravity 27, Codex 18,
+  OpenCode 5.
 
 <sub>How the tokens were counted (2026-10-06): `treeyard context <id>` into a file, then
 `claude -p "/context" --system-prompt-file <file>` — Claude's own tokenizer, checked
 against a real request (3,387 tokens against “3.4k”). Codex and Gemini count with their
-own tokenizers.</sub>
+own tokenizers. How the reviews were counted (2026-12-04): a node counts when it is done and
+its journal has a move to “in review”; “went back” is a move from “in review” to “todo” or
+“active”. `node scripts/readme-numbers.mjs --count` recounts them.</sub>
 
 ## Why I built it
 
@@ -336,23 +303,8 @@ English or in Russian.
 - Leave `.tree/` out of pull requests: it is the maintainer's working plan and gets updated
   separately.
 
-Build and check the project:
-
-```sh
-git clone https://github.com/antondanv/treeyard && cd treeyard
-npm install                     # with NODE_ENV=production: npm install --include=dev
-npm run build && npm link       # the treeyard command from dist/
-npm run dev -- <args>           # treeyard from the sources (tsx)
-npm run typecheck && npm test && npm run lint && npm run build
-npm run screenshots             # the README's pictures again, in English and in Russian (needs Chrome)
-FORCE_COLOR=2 npx tsx scripts/screenshot.ts ../my-app shot.png 130x36   # a PNG of the interface
-```
-
-Sessions, panes and models go through [Brainyard](https://github.com/antondanv/brainyard)
-(`@antondanv/brainyard`), one layer for every agent CLI.
-
-The rest — how to name branches and commits, what to write in a pull request, how to check
-what a person sees — is in the [contributing guide](CONTRIBUTING.md).
+How to build and check the project, name branches and commits, write a pull request and
+check what a person sees — in the [contributing guide](CONTRIBUTING.md).
 
 ## License
 

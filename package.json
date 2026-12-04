@@ -1,7 +1,7 @@
 {
   "name": "@antondanv/treeyard",
   "version": "0.2.0",
-  "description": "A goal tree for Agent-Driven Development in your terminal: a “done when” on every node, and Claude Code, Codex, Antigravity and OpenCode sessions opened from its nodes.",
+  "description": "Plan a project as a tree of tasks and hand each task to an AI coding agent — Claude Code, Codex, Antigravity or OpenCode — from one terminal.",
   "keywords": [
     "agent-driven-development",
     "goal-tree",
