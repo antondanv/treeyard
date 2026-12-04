@@ -44,7 +44,11 @@ node scripts/skill-evals.mjs run haiku@low gpt-6-luna@low   # после пра�
   `scripts/screenshot.ts`), а не только тестами; на узком экране (≈100×30) тоже.
 - README.md и README.ru.md — коротко о сути; клавиши, настройки и команды — в
   `docs/reference.md` и `docs/reference.ru.md`. Изменилось поведение или клавиши — поправь
-  справочник на обоих языках; изменился вид — `npm run screenshots`. В npm уходит только
+  справочник на обоих языках; изменился вид — `npm run screenshots`. Руководство пользователя
+  для treeyard.ru/docs — в `docs/guide/` (`<страница>.md` и `<страница>.ru.md`, порядок —
+  `guide.json`): это инструкция для человека, а не справочник; изменилось то, что в нём
+  описано, — поправь и его на обоих языках. Сайт собирает его сам (`npm run docs` в
+  `../Treeyard-site`). В npm уходит только
   README.md: на время упаковки README.ru.md отходит в сторону (`scripts/npm-readme.mjs`,
   prepack/postpack).
 - Промо-ролик и другие ролики — в отдельном проекте `../Motionlab` (`videos/treeyard/`), не здесь.

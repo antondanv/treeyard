@@ -1,0 +1,29 @@
+{
+  "about": "The user guide: what treeyard.ru/docs shows. A page is <slug>.md (English) and <slug>.ru.md (Russian); its title is the first «# heading», its summary the first paragraph. A page whose files are not written yet is left out of the site.",
+  "groups": [
+    {
+      "title": { "en": "Start", "ru": "Начало" },
+      "pages": ["install", "first-tree", "screen"]
+    },
+    {
+      "title": { "en": "Everyday work", "ru": "Каждый день" },
+      "pages": ["agent-session", "review", "edit-tree"]
+    },
+    {
+      "title": { "en": "Multi-agent work", "ru": "Мультиагентная работа" },
+      "pages": ["parallel"]
+    },
+    {
+      "title": { "en": "Setup", "ru": "Настройка" },
+      "pages": ["settings", "permissions", "keys", "github"]
+    },
+    {
+      "title": { "en": "When something is off", "ru": "Если что-то не так" },
+      "pages": ["troubleshooting"]
+    },
+    {
+      "title": { "en": "The method", "ru": "Метод" },
+      "pages": [{ "slug": "rules", "en": "../practice.md", "ru": "../practice.ru.md" }]
+    }
+  ]
+}
