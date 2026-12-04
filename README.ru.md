@@ -17,7 +17,7 @@ worktree у каждого узла
 ![node](https://img.shields.io/badge/node-%E2%89%A522-3c873a)
 [![license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
-[English](README.md) · **Русский** · [treeyard.ru](https://treeyard.ru)
+[English](README.md) · **Русский** · [treeyard.ru](https://treeyard.ru) · [Руководство](https://treeyard.ru/ru/docs/)
 
 https://github.com/user-attachments/assets/e2f796e4-2617-4ba7-97e9-ef8ba56e2ed3
 
@@ -282,6 +282,9 @@ Treeyard вырос из моего собственного вайбкодин�
 
 ## Документация
 
+- [Руководство Treeyard](https://treeyard.ru/ru/docs/) — от установки до нескольких агентов
+  сразу: первое дерево, экран, сессии с агентами, проверка работы, настройки и что делать,
+  если что-то не так.
 - [docs/reference.ru.md](docs/reference.ru.md) — подробно обо всём: посадка дерева,
   интерфейс, клавиши и мышь, настройки, сессии в панелях, команды CLI для тебя и для
   агентов, дифы узла, картинки, совместные узлы, issues и доска GitHub Project.

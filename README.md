@@ -17,7 +17,7 @@ worktree per node
 ![node](https://img.shields.io/badge/node-%E2%89%A522-3c873a)
 [![license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
-**English** · [Русский](README.ru.md) · [treeyard.ru](https://treeyard.ru)
+**English** · [Русский](README.ru.md) · [treeyard.ru](https://treeyard.ru) · [Guide](https://treeyard.ru/docs/)
 
 https://github.com/user-attachments/assets/e2f796e4-2617-4ba7-97e9-ef8ba56e2ed3
 
@@ -283,6 +283,9 @@ my own projects this way, Treeyard itself included.
 
 ## Documentation
 
+- [The Treeyard guide](https://treeyard.ru/docs/) — from installing to running several
+  agents at once: your first tree, the screen, sessions with agents, review, settings and
+  what to do when something goes wrong.
 - [docs/reference.md](docs/reference.md) — everything in detail: planting a tree, the
   interface, keys and mouse, settings, sessions in panes, the CLI commands for you and
   for agents, node diffs, pictures, shared nodes, GitHub issues and a Project board.
